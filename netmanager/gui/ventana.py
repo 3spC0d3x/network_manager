@@ -4,6 +4,7 @@
 
 from __future__ import annotations
 
+import contextlib
 import queue
 import threading
 import tkinter as tk
@@ -50,8 +51,11 @@ class App:
         self.secciones: dict = {}
         self.construir()
         self.medidor.medir()
-        self.root.after(100, self._procesar_cola)
-        self.root.after(1000, self._tic)
+        self._temporizadores = {
+            "cola": self.root.after(100, self._procesar_cola),
+            "tic": self.root.after(1000, self._tic),
+        }
+        self.root.protocol("WM_DELETE_WINDOW", self.cerrar)
         self.refrescar_adaptadores()
         if self.perfiles.error_carga:
             self.root.after(300, lambda: avisar(self.root, self.estilo, self.f, "Perfiles",
@@ -174,7 +178,7 @@ class App:
                 except Exception:  # un fallo en un resultado no debe parar los siguientes
                     traceback.print_exc()
         finally:
-            self.root.after(100, self._procesar_cola)
+            self._temporizadores["cola"] = self.root.after(100, self._procesar_cola)
 
     def preguntar(self, *a, **kw) -> bool:
         return preguntar(self.root, self.estilo, self.f, *a, **kw)
@@ -210,7 +214,7 @@ class App:
                           "Para cambiar IP o DNS, Windows pide permisos de administrador. "
                           "La app se cerrará y se abrirá de nuevo con el aviso de Windows.",
                           si="Reabrir", tono="aviso") and windows.reiniciar_como_administrador():
-            self.root.destroy()
+            self.cerrar()
 
     def ejecutar_cambios(self, titulo: str, cmds: list[list[str]], al_terminar=None,
                          necesita_admin: bool = True) -> None:
@@ -249,7 +253,14 @@ class App:
                 s.tic()
         except tk.TclError:
             return  # ventana cerrándose
-        self.root.after(1000, self._tic)
+        self._temporizadores["tic"] = self.root.after(1000, self._tic)
+
+    def cerrar(self) -> None:
+        """Cancela los temporizadores antes de destruir la ventana (sin avisos de Tcl al salir)."""
+        for ident in self._temporizadores.values():
+            with contextlib.suppress(tk.TclError):
+                self.root.after_cancel(ident)
+        self.root.destroy()
 
     def ejecutar(self) -> None:
         self.root.mainloop()

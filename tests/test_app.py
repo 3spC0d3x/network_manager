@@ -77,7 +77,7 @@ class Ventana(unittest.TestCase):
             self.assertTrue(self._esperar(app, lambda: llegado == [42]), "la cola se paró")
             self.assertEqual(errores, [])
         finally:
-            app.root.destroy()
+            app.cerrar()
 
     def test_abre_cada_estilo_y_seccion(self):
         from netmanager.gui.ventana import SECCIONES, App
@@ -93,7 +93,7 @@ class Ventana(unittest.TestCase):
                     app.root.update()
             self.assertEqual(errores, [])
         finally:
-            app.root.destroy()
+            app.cerrar()
 
 
 if __name__ == "__main__":
