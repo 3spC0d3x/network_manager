@@ -1,0 +1,25 @@
+{
+  "id": "ghost",
+  "nombre": "GHOST//IDE",
+  "descripcion": "Oscuro, cian y rojo, con scanlines.",
+  "oscuro": true,
+  "tokens": {
+    "fondo": "#030509",
+    "panel": "#0a0c12",
+    "panel2": "#11141c",
+    "texto": "#e6e9f0",
+    "tenue": "#7d8594",
+    "linea": "#3a1520",
+    "linea2": "#5a1f2c",
+    "acento": "#55f6ff",
+    "acento2": "#ff405c",
+    "sobre-acento": "#030509",
+    "peligro": "#ff405c",
+    "ok": "#55f6ff",
+    "aviso": "#f5e642",
+    "fuente": "\"JetBrains Mono\", \"Cascadia Mono\", Consolas, monospace",
+    "mono": "\"JetBrains Mono\", \"Cascadia Mono\", Consolas, monospace",
+    "radio": "4px",
+    "scanlines": "1"
+  }
+}

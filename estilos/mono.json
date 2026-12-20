@@ -1,0 +1,25 @@
+{
+  "id": "mono",
+  "nombre": "MONO",
+  "descripcion": "Blanco y negro minimalista.",
+  "oscuro": true,
+  "tokens": {
+    "fondo": "#000000",
+    "panel": "#0b0b0b",
+    "panel2": "#141414",
+    "texto": "#f2f2f2",
+    "tenue": "#8a8a8a",
+    "linea": "#222222",
+    "linea2": "#3a3a3a",
+    "acento": "#ffffff",
+    "acento2": "#cfcfcf",
+    "sobre-acento": "#000000",
+    "peligro": "#ff4d4d",
+    "ok": "#e8e8e8",
+    "aviso": "#bdbdbd",
+    "fuente": "\"Inter\", \"Segoe UI Variable\", \"Segoe UI\", system-ui, sans-serif",
+    "mono": "\"JetBrains Mono\", \"Cascadia Mono\", Consolas, monospace",
+    "radio": "10px",
+    "scanlines": "0"
+  }
+}

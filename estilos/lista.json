@@ -1,0 +1,55 @@
+{
+  "porDefecto": "ghost",
+  "estilos": [
+    {
+      "id": "ghost",
+      "nombre": "GHOST//IDE",
+      "descripcion": "Oscuro, cian y rojo, con scanlines.",
+      "oscuro": true,
+      "tokens": {
+        "fondo": "#030509",
+        "panel": "#0a0c12",
+        "panel2": "#11141c",
+        "texto": "#e6e9f0",
+        "tenue": "#7d8594",
+        "linea": "#3a1520",
+        "linea2": "#5a1f2c",
+        "acento": "#55f6ff",
+        "acento2": "#ff405c",
+        "sobre-acento": "#030509",
+        "peligro": "#ff405c",
+        "ok": "#55f6ff",
+        "aviso": "#f5e642",
+        "fuente": "\"JetBrains Mono\", \"Cascadia Mono\", Consolas, monospace",
+        "mono": "\"JetBrains Mono\", \"Cascadia Mono\", Consolas, monospace",
+        "radio": "4px",
+        "scanlines": "1"
+      }
+    },
+    {
+      "id": "mono",
+      "nombre": "MONO",
+      "descripcion": "Blanco y negro minimalista.",
+      "oscuro": true,
+      "tokens": {
+        "fondo": "#000000",
+        "panel": "#0b0b0b",
+        "panel2": "#141414",
+        "texto": "#f2f2f2",
+        "tenue": "#8a8a8a",
+        "linea": "#222222",
+        "linea2": "#3a3a3a",
+        "acento": "#ffffff",
+        "acento2": "#cfcfcf",
+        "sobre-acento": "#000000",
+        "peligro": "#ff4d4d",
+        "ok": "#e8e8e8",
+        "aviso": "#bdbdbd",
+        "fuente": "\"Inter\", \"Segoe UI Variable\", \"Segoe UI\", system-ui, sans-serif",
+        "mono": "\"JetBrains Mono\", \"Cascadia Mono\", Consolas, monospace",
+        "radio": "10px",
+        "scanlines": "0"
+      }
+    }
+  ]
+}

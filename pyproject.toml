@@ -1,0 +1,16 @@
+[project]
+name = "network-manager"
+version = "2.0.0"
+description = "Gestor de red de escritorio para Windows: adaptadores, tráfico en vivo, perfiles de IP, DNS y diagnóstico."
+requires-python = ">=3.10"
+dependencies = ["psutil>=5.9"]
+license = { text = "LicenseRef-AllRightsReserved" }
+authors = [{ name = "3spC0d3x" }]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM"]
+ignore = ["SIM108"]
