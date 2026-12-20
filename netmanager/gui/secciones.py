@@ -4,6 +4,7 @@
 
 from __future__ import annotations
 
+import ipaddress
 import tkinter as tk
 from tkinter import ttk
 
@@ -53,7 +54,15 @@ class Seccion:
             tv.column(clave, width=ancho, minwidth=40, stretch=True, anchor="w")
         barra = ttk.Scrollbar(marco, orient="vertical", command=tv.yview)
         barra_h = ttk.Scrollbar(marco, orient="horizontal", command=tv.xview)
-        tv.configure(yscrollcommand=barra.set, xscrollcommand=barra_h.set)
+
+        def mover_h(inicio, fin):  # la barra horizontal solo aparece si algo no cabe
+            if float(inicio) <= 0.0 and float(fin) >= 1.0:
+                barra_h.grid_remove()
+            else:
+                barra_h.grid()
+            barra_h.set(inicio, fin)
+
+        tv.configure(yscrollcommand=barra.set, xscrollcommand=mover_h)
         marco.columnconfigure(0, weight=1)
         marco.rowconfigure(0, weight=1)
         tv.grid(row=0, column=0, sticky="nsew")
@@ -70,6 +79,14 @@ class Seccion:
         if ayuda:
             ttk.Label(padre, text=ayuda, style="PanelTenue.TLabel").grid(row=fila, column=2, sticky="w",
                                                                          padx=(10, 0))
+
+
+def _ip_con_prefijo(ip: str, mascara: str) -> str:
+    """('192.168.1.34', '255.255.255.0') -> '192.168.1.34/24'."""
+    try:
+        return f"{ip}/{ipaddress.IPv4Network(f'0.0.0.0/{mascara}').prefixlen}"
+    except ValueError:
+        return ip
 
 
 def _resumir(lista: list[str]) -> str:
@@ -205,9 +222,9 @@ class Resumen(Seccion):
 class Adaptadores(Seccion):
     titulo = "Adaptadores"
     subtitulo = "Todas las tarjetas de red del equipo. Haz clic en una para ver el detalle."
-    COLUMNAS = (("nombre", "Nombre", 150), ("estado", "Estado", 65), ("ip", "IPv4", 110),
-                ("mascara", "Máscara", 105), ("gw", "Router", 100), ("dns", "DNS", 140),
-                ("mac", "MAC", 130), ("vel", "Enlace", 75), ("dhcp", "DHCP", 50))
+    COLUMNAS = (("nombre", "Nombre", 200), ("estado", "Estado", 70), ("ip", "IPv4", 150),
+                ("gw", "Router", 115), ("dns", "DNS", 110), ("mac", "MAC", 140),
+                ("vel", "Enlace", 70), ("dhcp", "DHCP", 60))
 
     def construir(self) -> None:
         barra = ttk.Frame(self.marco)
@@ -229,10 +246,10 @@ class Adaptadores(Seccion):
         for a in self.app.adaptadores:
             if a.virtual and not self.ver_virtuales.get():
                 continue
-            ip, mascara = a.ipv4[0] if a.ipv4 else ("", "")
+            ip = _ip_con_prefijo(*a.ipv4[0]) if a.ipv4 else ""
             dhcp = "—" if a.dhcp is None else ("sí" if a.dhcp else "no")
             self.tv.insert("", "end", iid=a.nombre, tags=() if a.activo else ("apagado",), values=(
-                a.nombre, "activo" if a.activo else "apagado", ip, mascara, a.puerta_enlace,
+                a.nombre, "activo" if a.activo else "apagado", ip, a.puerta_enlace,
                 _resumir(a.dns), a.mac, f"{a.velocidad_mbps} Mbps" if a.velocidad_mbps else "", dhcp))
         validos = [s for s in seleccion if self.tv.exists(s)]
         if validos:

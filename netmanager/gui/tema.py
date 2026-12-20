@@ -36,7 +36,7 @@ def aplicar(root: tk.Tk, e: Estilo) -> Fuentes:
     fam_mono = elegir_fuente(e["mono"], familias, "TkFixedFont")
     f = Fuentes(
         base=(fam, 10), peque=(fam, 9), negrita=(fam, 10, "bold"), titulo=(fam, 13, "bold"),
-        grande=(fam, 22, "bold"), mono=(fam_mono, 10), mono_peque=(fam_mono, 9),
+        grande=(fam, 22, "bold"), mono=(fam_mono, 10), mono_peque=(fam_mono, 10),
     )
 
     root.configure(bg=e["fondo"])
@@ -117,7 +117,7 @@ def aplicar(root: tk.Tk, e: Estilo) -> Fuentes:
                   foreground=[("disabled", e["tenue"])])
 
     s.configure("Treeview", background=e["panel"], fieldbackground=e["panel"], foreground=e["texto"],
-                bordercolor=e["linea"], rowheight=26, font=f.mono_peque)
+                bordercolor=e["linea"], rowheight=28, font=f.mono_peque)
     s.map("Treeview", background=[("selected", e["acento"])], foreground=[("selected", e.sobre_acento)])
     s.configure("Treeview.Heading", background=e["panel2"], foreground=e["acento"], font=f.negrita,
                 bordercolor=e["linea"], relief="flat", padding=(6, 5))
