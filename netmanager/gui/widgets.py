@@ -37,7 +37,7 @@ class GraficaTrafico(tk.Canvas):
         escala = _escala_bonita(maximo)
         fuente = tkfont.Font(font=self.f.mono_peque)
         ancho_eje = max(fuente.measure(formatear_velocidad(escala * i / 4)) for i in range(5))
-        izq, der, arr, aba = ancho_eje + 18, 12, 14, 22
+        izq, der, arr, aba = ancho_eje + 18, 12, 14, 30
         w, h = ancho - izq - der, alto - arr - aba
         if e.scanlines:
             tenue = mezclar(e["panel"], e["fondo"], 0.6)
@@ -49,8 +49,8 @@ class GraficaTrafico(tk.Canvas):
             valor = escala * (4 - i) / 4
             self.create_text(izq - 8, y, text=formatear_velocidad(valor), anchor="e", fill=e["tenue"],
                              font=self.f.mono_peque)
-        self.create_text(izq, alto - 6, text="-60 s", anchor="w", fill=e["tenue"], font=self.f.mono_peque)
-        self.create_text(izq + w, alto - 6, text="ahora", anchor="e", fill=e["tenue"], font=self.f.mono_peque)
+        self.create_text(izq, alto - 14, text="-60 s", anchor="w", fill=e["tenue"], font=self.f.mono_peque)
+        self.create_text(izq + w, alto - 14, text="ahora", anchor="e", fill=e["tenue"], font=self.f.mono_peque)
         n = len(self.datos)
         if n < 2:
             return

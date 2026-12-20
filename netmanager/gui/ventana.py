@@ -32,7 +32,7 @@ class App:
     def __init__(self):
         self.root = tk.Tk()
         self.root.title(f"{APP_NOMBRE} {__version__}")
-        self.root.geometry("1180x740")
+        self.root.geometry("1260x760")
         self.root.minsize(960, 620)
         self.ajustes = Ajustes()
         self.estilos, self.estilo_defecto, self.carpeta_estilos = cargar_estilos()

@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import ipaddress
 import tkinter as tk
+from tkinter import font as tkfont
 from tkinter import ttk
 
 from .. import diagnostico, windows
@@ -79,6 +80,19 @@ class Seccion:
         if ayuda:
             ttk.Label(padre, text=ayuda, style="PanelTenue.TLabel").grid(row=fila, column=2, sticky="w",
                                                                          padx=(10, 0))
+
+
+def ajustar_columnas(tv: ttk.Treeview, fuente, fuente_titulo, maximo: int = 340) -> None:
+    """Ancho de cada columna = su contenido más largo (con tope), para que nada se corte."""
+    medir, medir_t = tkfont.Font(font=fuente).measure, tkfont.Font(font=fuente_titulo).measure
+    filas = [tv.item(k, "values") for k in tv.get_children("")]
+    for i, col in enumerate(tv["columns"]):
+        ancho = medir_t(tv.heading(col, "text")) + 24
+        for valores in filas:
+            if i < len(valores):
+                ancho = max(ancho, medir(str(valores[i])) + 20)
+        # La última columna se estira para ocupar el hueco que sobre.
+        tv.column(col, width=min(ancho, maximo), stretch=i == len(tv["columns"]) - 1)
 
 
 def _ip_con_prefijo(ip: str, mascara: str) -> str:
@@ -224,7 +238,7 @@ class Adaptadores(Seccion):
     subtitulo = "Todas las tarjetas de red del equipo. Haz clic en una para ver el detalle."
     COLUMNAS = (("nombre", "Nombre", 200), ("estado", "Estado", 70), ("ip", "IPv4", 150),
                 ("gw", "Router", 115), ("dns", "DNS", 110), ("mac", "MAC", 140),
-                ("vel", "Enlace", 70), ("dhcp", "DHCP", 60))
+                ("vel", "Mbps", 60), ("dhcp", "DHCP", 60))
 
     def construir(self) -> None:
         barra = ttk.Frame(self.marco)
@@ -250,12 +264,13 @@ class Adaptadores(Seccion):
             dhcp = "—" if a.dhcp is None else ("sí" if a.dhcp else "no")
             self.tv.insert("", "end", iid=a.nombre, tags=() if a.activo else ("apagado",), values=(
                 a.nombre, "activo" if a.activo else "apagado", ip, a.puerta_enlace,
-                _resumir(a.dns), a.mac, f"{a.velocidad_mbps} Mbps" if a.velocidad_mbps else "", dhcp))
+                _resumir(a.dns), a.mac, a.velocidad_mbps or "", dhcp))
         validos = [s for s in seleccion if self.tv.exists(s)]
         if validos:
             self.tv.selection_set(validos)
         elif self.tv.get_children():
             self.tv.selection_set(self.tv.get_children()[0])
+        ajustar_columnas(self.tv, self.f.mono_peque, self.f.negrita)
         self.detalle()
 
     def texto_detalle(self) -> str:
@@ -628,21 +643,32 @@ class Diagnostico(Seccion):
             escribir(self.caja, f"{e}\n", "peligro")
             return None
 
+    def _lanzar(self, titulo: str, trabajo, formatear) -> None:
+        """Ejecuta la prueba en segundo plano y escribe título + resultado juntos al terminar,
+        para que dos pruebas seguidas no se mezclen en el registro."""
+        self.app.estado(f"{titulo}…")
+
+        def bloque(lineas):
+            escribir(self.caja, f"\n▸ {titulo}\n", "titulo")
+            for texto, etiqueta in lineas:
+                escribir(self.caja, f"  {texto}\n", etiqueta)
+            self.app.estado(f"{titulo}: listo.")
+
+        self.app.en_segundo_plano(trabajo, lambda r: bloque(formatear(r)),
+                                  lambda e: bloque([(f"error: {e}", "peligro")]))
+
     def ping(self, host: str | None = None) -> None:
         host = self._host(host)
         if not host:
             return
-        escribir(self.caja, f"\n▸ ping {host}\n", "titulo")
 
-        def listo(res):
+        def formatear(res):
             r, _salida = res
             color = "ok" if r.recibidos == r.enviados else "aviso" if r.recibidos else "peligro"
-            for i, t in enumerate(r.tiempos_ms, 1):
-                escribir(self.caja, f"  respuesta {i}: {t:.1f} ms\n", "tenue")
-            escribir(self.caja, f"  {r.resumen()}\n", color)
+            lineas = [(f"respuesta {i}: {t:.1f} ms", "tenue") for i, t in enumerate(r.tiempos_ms, 1)]
+            return [*lineas, (r.resumen(), color)]
 
-        self.app.en_segundo_plano(lambda: diagnostico.ping(host), listo,
-                                  lambda e: escribir(self.caja, f"  error: {e}\n", "peligro"))
+        self._lanzar(f"ping {host}", lambda: diagnostico.ping(host), formatear)
 
     def ping_router(self) -> None:
         router = next((a.puerta_enlace for a in self.app.adaptadores if a.activo and a.puerta_enlace), "")
@@ -655,14 +681,8 @@ class Diagnostico(Seccion):
         host = self._host()
         if not host:
             return
-        escribir(self.caja, f"\n▸ resolver {host}\n", "titulo")
-
-        def listo(res):
-            ips, ms = res
-            escribir(self.caja, f"  {', '.join(ips)}  ({ms:.0f} ms)\n", "ok")
-
-        self.app.en_segundo_plano(lambda: diagnostico.resolver(host), listo,
-                                  lambda e: escribir(self.caja, f"  no se pudo resolver: {e}\n", "peligro"))
+        self._lanzar(f"resolver {host}", lambda: diagnostico.resolver(host),
+                     lambda r: [(f"{', '.join(r[0])}  ({r[1]:.0f} ms)", "ok")])
 
     def puerto_tcp(self) -> None:
         host = self._host()
@@ -673,20 +693,13 @@ class Diagnostico(Seccion):
         except ValueError:
             escribir(self.caja, "El puerto debe ser un número.\n", "peligro")
             return
-        escribir(self.caja, f"\n▸ tcp {host}:{puerto}\n", "titulo")
-        self.app.en_segundo_plano(
-            lambda: diagnostico.probar_puerto(host, puerto),
-            lambda r: escribir(self.caja, f"  {r[2]}\n", "ok" if r[0] else "peligro"),
-            lambda e: escribir(self.caja, f"  {e}\n", "peligro"))
+        self._lanzar(f"tcp {host}:{puerto}", lambda: diagnostico.probar_puerto(host, puerto),
+                     lambda r: [(r[2], "ok" if r[0] else "peligro")])
 
     def internet(self) -> None:
-        escribir(self.caja, "\n▸ comprobar Internet\n", "titulo")
-
-        def listo(pasos):
-            for nombre, ok, msg in pasos:
-                escribir(self.caja, f"  {'✓' if ok else '✗'} {nombre}: {msg}\n", "ok" if ok else "peligro")
-
-        self.app.en_segundo_plano(diagnostico.comprobar_internet, listo)
+        self._lanzar("comprobar Internet", diagnostico.comprobar_internet,
+                     lambda pasos: [(f"{'✓' if ok else '✗'} {n}: {m}", "ok" if ok else "peligro")
+                                    for n, ok, m in pasos])
 
 
 # ------------------------------------------------------------------ CONEXIONES
@@ -738,5 +751,6 @@ class Conexiones(Seccion):
                 continue
             self.tv.insert("", "end", values=valores, tags=("escucha",) if c.estado == "LISTEN" else ())
             n += 1
+        ajustar_columnas(self.tv, self.f.mono_peque, self.f.negrita, maximo=420)
         aviso = "" if self.datos or not windows.ES_WINDOWS else " (abre como admin para ver más)"
         self.lbl.configure(text=f"{n} conexiones{aviso}")
