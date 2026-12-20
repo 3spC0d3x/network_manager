@@ -13,8 +13,6 @@
 
 <p align="center"><code>// Desktop network manager for Windows · Python + Tkinter //</code></p>
 
-<p align="center"><img src="assets/resumen.png" alt="Network Manager: overview with live traffic" width="860"></p>
-
 ---
 
 A desktop tool to **see and change your network in one place**: real adapters, live traffic,

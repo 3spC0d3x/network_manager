@@ -156,9 +156,9 @@ def elegir_fuente(lista_css: str, disponibles, generica: str = "TkDefaultFont") 
 EMERGENCIA = Estilo(
     id="ghost", nombre="GHOST//IDE", oscuro=True,
     tokens={
-        "fondo": "#030509", "panel": "#0a0c12", "panel2": "#11141c", "texto": "#e6e9f0",
-        "tenue": "#7d8594", "linea": "#3a1520", "linea2": "#5a1f2c", "acento": "#55f6ff",
-        "acento2": "#ff405c", "sobre-acento": "#030509", "peligro": "#ff405c", "ok": "#55f6ff",
+        "fondo": "#030509", "panel": "#0a0c12", "panel2": "#10131b", "texto": "#e3e7ef",
+        "tenue": "#8a93a6", "linea": "#3b1019", "linea2": "#5a1724", "acento": "#55f6ff",
+        "acento2": "#ff405c", "sobre-acento": "#030509", "peligro": "#ff405c", "ok": "#4dff9a",
         "aviso": "#f5e642", "fuente": '"JetBrains Mono", "Cascadia Mono", Consolas, monospace',
         "mono": '"JetBrains Mono", "Cascadia Mono", Consolas, monospace', "radio": "4px",
         "scanlines": "1",

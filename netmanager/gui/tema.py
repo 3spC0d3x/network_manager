@@ -121,7 +121,7 @@ def aplicar(root: tk.Tk, e: Estilo) -> Fuentes:
     s.map("Treeview", background=[("selected", e["acento"])], foreground=[("selected", e.sobre_acento)])
     s.configure("Treeview.Heading", background=e["panel2"], foreground=e["acento"], font=f.negrita,
                 bordercolor=e["linea"], relief="flat", padding=(6, 5))
-    s.map("Treeview.Heading", background=[("active", hover)])
+    s.map("Treeview.Heading", background=[("active", hover)], foreground=[("!disabled", e["acento"])])
     for orient in ("Vertical", "Horizontal"):
         s.configure(f"{orient}.TScrollbar", background=e["panel2"], troughcolor=e["panel"],
                     bordercolor=e["panel"], arrowcolor=e["tenue"], gripcount=0)

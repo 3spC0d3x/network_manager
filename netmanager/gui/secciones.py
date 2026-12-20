@@ -42,12 +42,16 @@ class Seccion:
         marco.pack(fill="both", expand=True)
         tv = ttk.Treeview(marco, columns=[c[0] for c in columnas], show="headings", height=altura)
         for clave, texto, ancho in columnas:
-            tv.heading(clave, text=texto, command=lambda c=clave: _ordenar(tv, c, False))
+            tv.heading(clave, text=texto, anchor="w", command=lambda c=clave: _ordenar(tv, c, False))
             tv.column(clave, width=ancho, minwidth=40, stretch=True, anchor="w")
         barra = ttk.Scrollbar(marco, orient="vertical", command=tv.yview)
-        tv.configure(yscrollcommand=barra.set)
-        tv.pack(side="left", fill="both", expand=True)
-        barra.pack(side="right", fill="y")
+        barra_h = ttk.Scrollbar(marco, orient="horizontal", command=tv.xview)
+        tv.configure(yscrollcommand=barra.set, xscrollcommand=barra_h.set)
+        marco.columnconfigure(0, weight=1)
+        marco.rowconfigure(0, weight=1)
+        tv.grid(row=0, column=0, sticky="nsew")
+        barra.grid(row=0, column=1, sticky="ns")
+        barra_h.grid(row=1, column=0, sticky="ew")
         tv.tag_configure("apagado", foreground=self.e["tenue"])
         tv.tag_configure("escucha", foreground=self.e["acento"])
         return tv
@@ -59,6 +63,13 @@ class Seccion:
         if ayuda:
             ttk.Label(padre, text=ayuda, style="PanelTenue.TLabel").grid(row=fila, column=2, sticky="w",
                                                                          padx=(10, 0))
+
+
+def _resumir(lista: list[str]) -> str:
+    """'1.1.1.1 +1' para que la tabla no se corte; el detalle enseña todos."""
+    if not lista:
+        return ""
+    return lista[0] + (f" +{len(lista) - 1}" if len(lista) > 1 else "")
 
 
 def _ordenar(tv: ttk.Treeview, col: str, invertir: bool) -> None:
@@ -143,7 +154,8 @@ class Resumen(Seccion):
             return
         lineas = [f"IP      {principal.ip_principal or '—'}",
                   f"Router  {principal.puerta_enlace or '—'}",
-                  f"DNS     {', '.join(principal.dns) or '—'}"]
+                  f"DNS     {principal.dns[0] if principal.dns else '—'}"]
+        lineas += [f"        {d}" for d in principal.dns[1:2]]
         if principal.velocidad_mbps:
             lineas.append(f"Enlace  {principal.velocidad_mbps} Mbps")
         self.lbl_nombre.configure(text=principal.nombre)
@@ -159,8 +171,8 @@ class Resumen(Seccion):
             tot = medidor.totales.get(nombre, (0, 0))
         else:
             tot = tuple(sum(v[i] for v in medidor.totales.values()) for i in (0, 1))
-        self.lbl_baj_total.configure(text=f"total desde el arranque: {formatear_bytes(tot[0])}")
-        self.lbl_sub_total.configure(text=f"total desde el arranque: {formatear_bytes(tot[1])}")
+        self.lbl_baj_total.configure(text=f"total: {formatear_bytes(tot[0])}")
+        self.lbl_sub_total.configure(text=f"total: {formatear_bytes(tot[1])}")
         if self.marco.winfo_ismapped():
             self.grafica.poner(medidor.historial.get(nombre, []))
 
@@ -186,9 +198,9 @@ class Resumen(Seccion):
 class Adaptadores(Seccion):
     titulo = "Adaptadores"
     subtitulo = "Todas las tarjetas de red del equipo. Haz clic en una para ver el detalle."
-    COLUMNAS = (("nombre", "Nombre", 170), ("estado", "Estado", 80), ("ip", "IPv4", 120),
-                ("mascara", "Máscara", 110), ("gw", "Router", 110), ("dns", "DNS", 170),
-                ("mac", "MAC", 140), ("vel", "Enlace", 80), ("dhcp", "DHCP", 60))
+    COLUMNAS = (("nombre", "Nombre", 150), ("estado", "Estado", 65), ("ip", "IPv4", 110),
+                ("mascara", "Máscara", 105), ("gw", "Router", 100), ("dns", "DNS", 140),
+                ("mac", "MAC", 130), ("vel", "Enlace", 75), ("dhcp", "DHCP", 50))
 
     def construir(self) -> None:
         barra = ttk.Frame(self.marco)
@@ -214,7 +226,7 @@ class Adaptadores(Seccion):
             dhcp = "—" if a.dhcp is None else ("sí" if a.dhcp else "no")
             self.tv.insert("", "end", iid=a.nombre, tags=() if a.activo else ("apagado",), values=(
                 a.nombre, "activo" if a.activo else "apagado", ip, mascara, a.puerta_enlace,
-                ", ".join(a.dns), a.mac, f"{a.velocidad_mbps} Mbps" if a.velocidad_mbps else "", dhcp))
+                _resumir(a.dns), a.mac, f"{a.velocidad_mbps} Mbps" if a.velocidad_mbps else "", dhcp))
         validos = [s for s in seleccion if self.tv.exists(s)]
         if validos:
             self.tv.selection_set(validos)

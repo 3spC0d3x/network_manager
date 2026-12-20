@@ -5,6 +5,7 @@
 from __future__ import annotations
 
 import tkinter as tk
+from tkinter import font as tkfont
 from tkinter import ttk
 
 from ..estilos import Estilo
@@ -32,14 +33,16 @@ class GraficaTrafico(tk.Canvas):
         ancho, alto = self.winfo_width(), self.winfo_height()
         if ancho < 50 or alto < 50:
             return
-        izq, der, arr, aba = 70, 12, 14, 22
+        maximo = max([max(b, s) for b, s in self.datos] + [1.0])
+        escala = _escala_bonita(maximo)
+        fuente = tkfont.Font(font=self.f.mono_peque)
+        ancho_eje = max(fuente.measure(formatear_velocidad(escala * i / 4)) for i in range(5))
+        izq, der, arr, aba = ancho_eje + 18, 12, 14, 22
         w, h = ancho - izq - der, alto - arr - aba
         if e.scanlines:
             tenue = mezclar(e["panel"], e["fondo"], 0.6)
             for y in range(0, alto, 3):
                 self.create_line(0, y, ancho, y, fill=tenue)
-        maximo = max([max(b, s) for b, s in self.datos] + [1.0])
-        escala = _escala_bonita(maximo)
         for i in range(5):
             y = arr + h * i / 4
             self.create_line(izq, y, izq + w, y, fill=e["linea"], dash=(2, 4) if i not in (0, 4) else ())

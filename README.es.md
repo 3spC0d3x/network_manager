@@ -13,8 +13,6 @@
 
 <p align="center"><code>// Gestor de red de escritorio para Windows · Python + Tkinter //</code></p>
 
-<p align="center"><img src="assets/resumen.png" alt="Network Manager: resumen con tráfico en vivo" width="860"></p>
-
 ---
 
 Una herramienta de escritorio para **ver y cambiar tu red en un solo sitio**: adaptadores reales,
