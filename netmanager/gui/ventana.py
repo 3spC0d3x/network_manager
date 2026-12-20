@@ -110,7 +110,9 @@ class App:
         self.contenedor.pack(side="left", fill="both", expand=True)
         self.secciones = {}
         for clave, _texto, cls in SECCIONES:
-            self.secciones[clave] = cls(self.contenedor, self)
+            seccion = cls(self.contenedor, self)
+            seccion.construir()
+            self.secciones[clave] = seccion
         self.mostrar(self.seccion_actual)
 
     def mostrar(self, clave: str) -> None:

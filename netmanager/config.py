@@ -34,7 +34,7 @@ class Ajustes:
             if isinstance(datos, dict):
                 self.datos = datos
         except (OSError, ValueError):
-            pass
+            pass  # Sin archivo o dañado: se empieza con ajustes por defecto.
 
     def get(self, clave: str, defecto=None):
         return self.datos.get(clave, defecto)

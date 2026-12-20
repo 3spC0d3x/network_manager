@@ -25,12 +25,19 @@ class Seccion:
         cab.pack(fill="x", pady=(0, 14))
         ttk.Label(cab, text=self.titulo, style="Titulo.TLabel").pack(anchor="w")
         ttk.Label(cab, text=self.subtitulo, style="Tenue.TLabel").pack(anchor="w", pady=(2, 0))
-        self.construir()
 
-    def construir(self) -> None: ...
-    def al_mostrar(self) -> None: ...
-    def tic(self) -> None: ...
-    def adaptadores_cambiados(self) -> None: ...
+    # La ventana llama a construir() justo después de crear la sección.
+    def construir(self) -> None:
+        """Crea los widgets de la sección."""
+
+    def al_mostrar(self) -> None:
+        """Se llama cada vez que el usuario abre la sección."""
+
+    def tic(self) -> None:
+        """Se llama cada segundo con el tráfico ya medido."""
+
+    def adaptadores_cambiados(self) -> None:
+        """Se llama cuando se vuelve a leer la lista de adaptadores."""
 
     def tarjeta(self, padre, titulo: str) -> ttk.Frame:
         t = ttk.Frame(padre, style="Tarjeta.TFrame", padding=14)
