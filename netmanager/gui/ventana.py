@@ -156,17 +156,25 @@ class App:
     def _procesar_cola(self) -> None:
         try:
             while True:
-                funcion, resultado, error = self._cola.get_nowait()
-                if error is not None:
-                    if funcion:
-                        funcion(error)
-                    else:
-                        self.estado(f"Error: {error}", "peligro")
-                elif funcion:
-                    funcion(resultado)
-        except queue.Empty:
-            pass
-        self.root.after(100, self._procesar_cola)
+                try:
+                    funcion, resultado, error = self._cola.get_nowait()
+                except queue.Empty:
+                    break
+                try:
+                    if error is not None:
+                        if funcion:
+                            funcion(error)
+                        else:
+                            self.estado(f"Error: {error}", "peligro")
+                    elif funcion:
+                        funcion(resultado)
+                except tk.TclError:
+                    # El resultado llegó después de cambiar de estilo y su widget ya no existe.
+                    pass
+                except Exception:  # un fallo en un resultado no debe parar los siguientes
+                    traceback.print_exc()
+        finally:
+            self.root.after(100, self._procesar_cola)
 
     def preguntar(self, *a, **kw) -> bool:
         return preguntar(self.root, self.estilo, self.f, *a, **kw)

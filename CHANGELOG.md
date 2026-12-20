@@ -18,7 +18,7 @@ Reescritura completa: de demo a herramienta real de red para Windows.
 - **Estilos seleccionables** (GHOST//IDE y MONO de serie) compatibles con la carpeta común `_estilos`: los estilos nuevos que se añadan allí aparecen solos en el selector.
 - Aviso de permisos y botón para reabrir como administrador (solo hace falta para cambiar IP o DNS).
 - Línea de comandos: `--listar`, `--json`, `--todos`, `--version`.
-- 40 pruebas (validación, comandos generados, ping, DNS, estilos, perfiles, ventana), Ruff en CI y Python 3.10 y 3.13.
+- 41 pruebas (validación, comandos generados, ping, DNS, estilos, perfiles, ventana), Ruff en CI y Python 3.10 y 3.13.
 - README en inglés (la versión en español pasa a `README.es.md`), CodeQL y Dependabot.
 
 ### Cambiado
