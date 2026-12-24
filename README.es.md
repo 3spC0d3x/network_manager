@@ -1,12 +1,17 @@
 <!-- © 2026 3spC0d3x · GHOST//IDE -->
-<h1 align="center">▸ network_manager</h1>
+<p align="center">
+  <picture>
+    <source media="(max-width: 600px)" srcset="assets/banner-movil.es.svg">
+    <img src="assets/banner.es.svg" alt="network_manager, gestor de red para Windows" width="100%">
+  </picture>
+</p>
 
 <p align="center">
-  <img alt="python" src="https://img.shields.io/badge/PYTHON-3.10+-55f6ff?style=for-the-badge&logo=python&logoColor=55f6ff&labelColor=0a0c12">
-  <img alt="tkinter" src="https://img.shields.io/badge/UI-TKINTER-ff405c?style=for-the-badge&labelColor=0a0c12">
-  <img alt="windows" src="https://img.shields.io/badge/WINDOWS-10%20%7C%2011-f5e642?style=for-the-badge&labelColor=0a0c12">
-  <a href="https://github.com/3spC0d3x/network_manager/actions/workflows/ci.yml"><img alt="tests" src="https://img.shields.io/github/actions/workflow/status/3spC0d3x/network_manager/ci.yml?branch=main&label=TESTS&style=for-the-badge&labelColor=0a0c12"></a>
-  <a href="https://github.com/3spC0d3x/network_manager/actions/workflows/codeql.yml"><img alt="codeql" src="https://img.shields.io/github/actions/workflow/status/3spC0d3x/network_manager/codeql.yml?branch=main&label=CODEQL&style=for-the-badge&labelColor=0a0c12"></a>
+  <img alt="python" src="https://img.shields.io/badge/PYTHON-3.10+-2b2b2b?style=for-the-badge&logo=python&logoColor=ffffff&labelColor=000000">
+  <img alt="tkinter" src="https://img.shields.io/badge/UI-TKINTER-2b2b2b?style=for-the-badge&labelColor=000000">
+  <img alt="windows" src="https://img.shields.io/badge/WINDOWS-10%20%7C%2011-2b2b2b?style=for-the-badge&labelColor=000000">
+  <a href="https://github.com/3spC0d3x/network_manager/actions/workflows/ci.yml"><img alt="tests" src="https://img.shields.io/github/actions/workflow/status/3spC0d3x/network_manager/ci.yml?branch=main&label=TESTS&style=for-the-badge&labelColor=000000&color=2b2b2b"></a>
+  <a href="https://github.com/3spC0d3x/network_manager/actions/workflows/codeql.yml"><img alt="codeql" src="https://img.shields.io/github/actions/workflow/status/3spC0d3x/network_manager/codeql.yml?branch=main&label=CODEQL&style=for-the-badge&labelColor=000000&color=2b2b2b"></a>
 </p>
 
 <p align="center"><a href="README.md">English</a> · <b>Español</b></p>
@@ -87,4 +92,4 @@ se abre la ventana con cada estilo y sección. **CodeQL** analiza el código. Hi
 
 ---
 
-<p align="center"><sub><code>GHOST//IDE · 3spC0d3x</code></sub></p>
+<p align="center"><sub><code>© 2026 3spC0d3x</code></sub></p>
